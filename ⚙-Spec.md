@@ -1,5 +1,5 @@
 ranna is using so called `Spec`s. These are the sepcifications used to define the environment in which the provided code will be executed inside a sandbox.
-<--
+<!--
 ## Spec Model
 
 | Key | Value Type | Example | Description |
