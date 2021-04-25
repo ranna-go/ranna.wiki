@@ -26,7 +26,7 @@ $ sudo apt install -y docker-compose
 
 Now, you have three options to set up ranna.
 
-# A) Via docker-compose *(recommended)*
+## A) Via docker-compose *(recommended)*
 
 Simply take this [`docker-compose.yml`](https://github.com/zekroTJA/ranna/blob/master/docker-compose.yml).
 ```
@@ -34,7 +34,49 @@ $ curl -Lo docker-compose.yml https://raw.githubusercontent.com/zekroTJA/ranna/m
 ```
 It contains the service definitions for ranna as well as for traefik, which is used as edge server. As example, there is also a [rate limit](https://doc.traefik.io/traefik/middlewares/ratelimit/) middleware defined. You can also add an [authorization middleware](https://doc.traefik.io/traefik/middlewares/basicauth/), if you want to give access only to certain people/services.
 
+> Of course, you need to enter your e-mail address as ACME address and as well, you need to change the Host rule for the ranna service.
+
 To start up the stack, just execute the following command.
 ```
 $ docker-compose up -d
+```
+
+## B) Docker
+
+The ranna project provides [pre-built docker images](https://github.com/users/zekroTJA/packages/container/package/ranna). You can pull the image using `docker-pull`.
+```
+$ docker pull ghcr.io/zekrotja/ranna:latest
+```
+
+Then, run the container using the following command.
+```
+$ docker run --name ranna \
+    -e RANNA_HOSTROOTDIR=/var/opt/ranna \
+    -v /var/opt/ranna:/var/opt/ranna \
+    -v /var/run/docker.sock:/var/run/docker.sock \
+    -p 8080:8080 \
+    ranna
+```
+
+## C) As Binary
+
+If you *really* want to, you can compile ranna to a binary and run it directly on the host.
+
+First of all, clone the source files.
+```
+$ git clone https://github.com/zekroTJA/ranna .
+```
+
+Compile the binary using the go toolchain.
+```
+$ go build -o ranna cmd/ranna/main.go
+```
+
+For configuration, you can either use environment variables, an `.env` file, a `config.yml` or `config.json` file or command line arguments *(use `./ranna -h` for more info)*.
+
+> Docker socket and API configuration still needs to be done via environment variables or `.env` file, if you are not using the default settings.
+
+Then, just run the binary.
+```
+./ranna
 ```
