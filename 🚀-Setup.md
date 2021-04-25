@@ -33,3 +33,8 @@ Simply take this [`docker-compose.yml`](https://github.com/zekroTJA/ranna/blob/m
 $ curl -Lo docker-compose.yml https://raw.githubusercontent.com/zekroTJA/ranna/master/docker-compose.yml
 ```
 It contains the service definitions for ranna as well as for traefik, which is used as edge server. As example, there is also a [rate limit](https://doc.traefik.io/traefik/middlewares/ratelimit/) middleware defined. You can also add an [authorization middleware](https://doc.traefik.io/traefik/middlewares/basicauth/), if you want to give access only to certain people/services.
+
+To start up the stack, just execute the following command.
+```
+$ docker-compose up -d
+```
