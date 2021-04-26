@@ -45,7 +45,7 @@ $ docker-compose up -d
 
 The ranna project provides [pre-built docker images](https://github.com/users/zekroTJA/packages/container/package/ranna). You can pull the image using `docker-pull`.
 ```
-$ docker pull ghcr.io/zekrotja/ranna:latest
+$ docker pull ghcr.io/ranna-go/ranna:latest
 ```
 
 Then, run the container using the following command.
