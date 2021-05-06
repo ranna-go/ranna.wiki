@@ -4,4 +4,5 @@ Welcome to the ranna wiki!
 
 - [📡 API](📡-API)
 - [⚙ Spec](⚙-Spec)
+- [🔒 Security](🔒 Security)
 - [🚀 Setup](🚀-Setup)
