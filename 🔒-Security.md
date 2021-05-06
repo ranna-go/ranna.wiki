@@ -3,6 +3,8 @@
 **ALWAYS** keep in mind that ranna enables **ARBITRARY CODE EXECUTION** on your server environment and Docker containers are **NO sandboxes**!  
 There are various attack vectors you need to keep in mind when running ranna on your environment!
 
+**If you encounter any damage when using ranna, I will not take any liability or warranty! More info about that [here](https://github.com/ranna-go/ranna/blob/master/LICENSE).**
+
 Here you can find more resources about this, if you want to.
 - https://book.hacktricks.xyz/linux-unix/privilege-escalation/docker-breakout
 - https://systemadminspro.com/docker-container-breakout
