@@ -1,6 +1,8 @@
 ## Requirements and Preparation
 
-First of all, you need Docker to be installed on the host system. If you want to use the `Memory` and `MemorySwap` limitations, you may need to take some steps to enable it.
+First of all, please read the [Security](https://github.com/ranna-go/ranna/wiki/%F0%9F%9A%80-Setup) manual before setting up ranna. If you skip this step, you are at your own risk. 🤷‍♀️
+
+Of course, you need Docker to be installed on the host system *(even if you don't want to host ranna inside a container itself!)*. If you want to use the `Memory` and `MemorySwap` limitations, you may need to take some steps to enable it.
 
 First, check if the swap limit support is enabled. To do so, use the following command.
 ```
