@@ -1,121 +1,118 @@
-ranna is accessed via a HTTP REST API.
+# ranna main API
+The ranna main REST API.
 
-## Models
+## Version: 1.0
 
-### `Spec`
+### /exec
 
-A spec is a definition for the sandbox provider which image to use and how to execute the code snippet.
+#### POST
+##### Summary
 
-*Example:*
-```json
-{
-  "image": "golang:alpine",
-  "entrypoint": "go run",
-  "filename": "main.go"
-}
-```
+Get Spec Map
 
-### `ExecutionReqeust`
+##### Description
 
-The reuqest model used to execute code.
+Returns the available spec map.
 
-```json
-{
-  "language": "python3",
-  "code": "print('Hello world!')",
-  "arguments": ["argument", "values"],
-  "environment": {
-    "key": "value"
-  }
-}
-```
+##### Parameters
 
-### `ExecutionResponse`
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| payload | body | The execution payload | Yes | [models.ExecutionRequest](#modelsexecutionrequest) |
 
-Response model returned from the API when executing code.
+##### Responses
 
-```json
-{
-  "stdout": "Hello world!\n",
-  "stderr": ""
-}
-```
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [models.ExecutionResponse](#modelsexecutionresponse) |
+| 400 | Bad Request | [models.ErrorModel](#modelserrormodel) |
+| 500 | Internal Server Error | [models.ErrorModel](#modelserrormodel) |
 
-### `ErrorModel`
+### /info
 
-Response model returned when something went wrong.
+#### GET
+##### Summary
 
-```json
-{
-  "error": "code execution timed out",
-  "code": 400
-}
-```
+Get System Info
 
-## Endpoints
+##### Description
 
-### `GET /v1/spec`
+Returns general system and version information.
 
-Returns a map of runner environment specifications where the key is
-the `language` specifier and the value is the `spec`.
+##### Responses
 
-```
-> GET /v1/spec HTTP/2
-```
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [models.ExecutionResponse](#modelsexecutionresponse) |
+| 500 | Internal Server Error | [models.ErrorModel](#modelserrormodel) |
 
-The response of this request will look like following:
+### /spec
 
-```
-< HTTP/2 200 OK
-< Server: ranna
-< Content-Type: application/json
-< Content-Length: 155
-```
-```json
-{
-  "go": {
-    "image": "golang:alpine",
-    "entrypoint": "go run",
-    "filename": "main.go"
-  },
-  "python3": {
-    "image": "python:alpine",
-    "entrypoint": "python3",
-    "filename": "main.py"
-  }
-}
-```
+#### GET
+##### Summary
 
-### `POST /v1/exec`
+Get Spec Map
 
-Execute code.
+##### Description
 
-```
-> POST /v1/exec HTTP/2
-> Content-Type: application/json
-```
-```json
-{
-  "language": "python3",
-  "code": "print('Hello world!')",
-  "arguments": ["some", "crazy", "arguments"],
-  "environment": {
-    "MYVAR": "my value"
-  }
-}
-```
+Returns the available spec map.
 
-The response of this request will look like following:
+##### Responses
 
-```
-< HTTP/2 200 OK
-< Server: ranna
-< Content-Type: application/json
-< Content-Length: 39
-```
-```json
-{
-  "stdout": "Hello world!\n",
-  "stderr": ""
-}
-```
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [models.SpecMap](#modelsspecmap) |
+
+### Models
+
+#### models.ErrorModel
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| code | integer |  | No |
+| context | string |  | No |
+| error | string |  | No |
+
+#### models.ExecutionRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| arguments | [ string ] |  | No |
+| code | string |  | No |
+| environment | object |  | No |
+| inline_expression | boolean |  | No |
+| language | string |  | No |
+
+#### models.ExecutionResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| exectimems | integer |  | No |
+| stderr | string |  | No |
+| stdout | string |  | No |
+
+#### models.InlineSpec
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| import_regex | string |  | No |
+| template | string |  | No |
+
+#### models.Spec
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| cmd | string |  | No |
+| entrypoint | string |  | No |
+| example | string |  | No |
+| filename | string |  | No |
+| image | string |  | No |
+| inline | [models.InlineSpec](#modelsinlinespec) |  | No |
+| registry | string |  | No |
+| use | string |  | No |
+
+#### models.SpecMap
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| models.SpecMap | object |  |  |
