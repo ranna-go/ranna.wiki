@@ -14,9 +14,9 @@ Here you can find more resources about this, if you want to.
 
 First of all, you should use a separate, isolated server to deploy your ranna instance on. This server should not host or store any credentials to other services as well as no confidential or personal data or configuration.
 
-Also, it is recommended to use a reverse-proxy in front of your ranna instance(s) to limit and/or authorize incoming requests. The `ranna.zekro.de` demo environment is using [traefik](https://traefik.io/traefik/) as reverse-proxy in combination with its [RateLimit](https://doc.traefik.io/traefik/middlewares/ratelimit/) middleware for the public instance and the [ForwardAuth](https://doc.traefik.io/traefik/middlewares/forwardauth/) middleware in combination with [gatekeeper](https://github.com/ranna-go/gatekeeper) for the private instance. 
+Also, it is recommended to use a reverse-proxy in front of your ranna instance(s) to limit and/or authorize incoming requests. The `ranna.dev` demo environment is using [traefik](https://traefik.io/traefik/) as reverse-proxy in combination with its [RateLimit](https://doc.traefik.io/traefik/middlewares/ratelimit/) middleware for the public instance and the [ForwardAuth](https://doc.traefik.io/traefik/middlewares/forwardauth/) middleware in combination with [gatekeeper](https://github.com/ranna-go/gatekeeper) for the private instance. 
 
-[Here](https://github.com/ranna-go/infrastructure) you can find the current deployment information of the `ranna.zekro.de` demo instance.
+[Here](https://github.com/ranna-go/infrastructure) you can find the current deployment information of the `ranna.dev` demo instance.
 
 ## Using an Application Kernel
 

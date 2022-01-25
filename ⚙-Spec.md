@@ -21,6 +21,10 @@ golang:
   # the file mentioned there must match the file 
   # name, of course.
   filename:   'main.go'
+  # A meta tag delivered via the REST API to give
+  # information which language is supported by
+  # the spec.
+  language:   'go'
   # Example code runnable with this spec. This is 
   # just delivered via the spec API endpoint to
   # be shown in the web interface.
@@ -64,6 +68,7 @@ cpp:
   # commands. Arguments will be appended to the cmd though.
   cmd:        '/bin/ash -c "c++ --static main.cpp -o main && ./main"'
   filename:   'main.cpp'
+  language:   'c++'
   example: |-
     #include <stdio.h>
     int main() {
