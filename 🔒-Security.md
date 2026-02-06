@@ -62,5 +62,5 @@ If you see this warning below, networking inside ranna containers is enabled! If
 
 You can specify a max output length for the `POST /exec` endpoint response. This is a further security step to ensure control over the network traffic. By default, it is limited to `1M`.
 ```bash
-API.MAYOUTPUTLEN="1M"
+API.MAXOUTPUTLEN="1M"
 ```
